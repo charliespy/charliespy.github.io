@@ -1,0 +1,28 @@
+---
+layout: default
+title: Misc
+nav: misc
+permalink: /misc/
+---
+{% include profile.html %}
+
+<nav class="toc" aria-label="On this page">
+  <a href="#coursework">Coursework</a><a href="#hobbies">Hobbies</a>
+</nav>
+
+<section class="block">
+  {% include section-head.html num="01" title="Coursework" id="coursework" %}
+  <p class="muted">{{ site.data.misc.coursework.note }}</p>
+  <ul class="chips">
+    {%- for c in site.data.misc.coursework.courses %}<li>{{ c }}</li>{% endfor %}
+  </ul>
+</section>
+
+<section class="block">
+  {% include section-head.html num="02" title="Hobbies" id="hobbies" %}
+  <ul class="hobbies">
+    {%- for h in site.data.misc.hobbies %}
+    <li><span class="emoji" aria-hidden="true">{{ h.emoji }}</span><div><h3>{{ h.name }}</h3><p>{{ h.text }}</p></div></li>
+    {%- endfor %}
+  </ul>
+</section>

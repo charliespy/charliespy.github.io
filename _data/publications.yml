@@ -1,0 +1,12 @@
+# Publications shown on the home page, newest first. Empty for now.
+# Copy this example (remove the leading "# ") to add one:
+#
+# - title: "Paper title"
+#   authors: "Charlie Sun, Coauthor One, Coauthor Two"   # your name is bolded automatically
+#   venue: "Under review — NeurIPS 2027"
+#   image: /assets/img/pub-example.png                    # optional
+#   summary: "One sentence on what the paper shows."
+#   links:
+#     - { name: arXiv, url: "https://arxiv.org/abs/xxxx.xxxxx" }
+#     - { name: Code, url: "https://github.com/..." }
+[]

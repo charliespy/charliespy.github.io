@@ -1,0 +1,29 @@
+# Projects shown on the home page, in order.
+# Fields: title, period, summary, role, image (optional), links (list of {name, url})
+- title: MyBench
+  period: "2026 — now"
+  image: /assets/img/proj-mybench.png
+  summary: >-
+    A desktop app that turns AI coding work you've already done in Claude Code and Codex
+    into personal benchmarks, then blind-compares models and agents on them. Results
+    feed a shared public leaderboard.
+  role: >-
+    Designed and built it end to end: the desktop app, the hosted database, the website
+    and the leaderboard.
+  links:
+    - { name: Website, url: "https://microbenchmark.vercel.app/" }
+    - { name: Download, url: "https://github.com/AISmithLab/MyBench-releases/releases" }
+
+- title: AI Coding Gym
+  period: "2026"
+  image: /assets/img/proj-aicodinggym.png
+  summary: >-
+    A practice platform that turns benchmarks where the best AIs still fail into a
+    training gym for human–AI collaboration.
+  role: >-
+    Built the AI Code Review challenges, graded by an LLM judge, and Guardrail Gym: live
+    red-teaming levels where you try to break, or defend, an AI assistant against prompt
+    injection and data exfiltration. Also added the matching
+    <code>aicodinggym guardrail</code> CLI commands.
+  links:
+    - { name: Website, url: "https://aicodinggym.com/" }

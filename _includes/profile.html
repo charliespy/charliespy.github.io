@@ -1,0 +1,13 @@
+<section class="profile">
+  <img class="portrait" src="{{ site.author.photo | relative_url }}" alt="Portrait of {{ site.author.name }}" width="168" height="168">
+  <div class="profile-text">
+    <p class="whoami"><span class="prompt">$</span> whoami</p>
+    <h1>{{ site.author.name }}</h1>
+    <p class="tagline">{{ site.author.tagline }}</p>
+    <ul class="social" aria-label="Links">
+      {%- for l in site.links %}
+      <li><a href="{{ l.url }}" {% unless l.icon == "email" %}target="_blank" rel="noopener"{% endunless %} aria-label="{{ l.name }}" title="{{ l.name }}">{% include icon.html name=l.icon %}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

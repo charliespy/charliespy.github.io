@@ -1,0 +1,52 @@
+---
+layout: default
+title: Blog
+nav: blog
+description: "Notes and longer pieces by Charlie Sun."
+---
+{%- assign notes = site.posts | where: "type", "note" -%}
+{%- assign pieces = site.posts | where: "type", "piece" -%}
+<header class="blog-head">
+  <p class="kicker">blog · notes &amp; longer pieces</p>
+  <h1>Blog</h1>
+  <p class="muted">A quiet feed of what I'm building, reading and thinking about.</p>
+  <div class="blog-tools">
+    <div class="filters" role="group" aria-label="Filter posts">
+      <button type="button" data-filter="all" aria-pressed="true">all <span>{{ site.posts.size }}</span></button>
+      <button type="button" data-filter="note" aria-pressed="false">notes <span>{{ notes.size }}</span></button>
+      <button type="button" data-filter="piece" aria-pressed="false">longer <span>{{ pieces.size }}</span></button>
+    </div>
+    <span class="blog-links"><a href="{{ '/blog/tags/' | relative_url }}">browse by topic →</a><a href="{{ '/feed.xml' | relative_url }}" class="rss">{% include icon.html name="rss" %}RSS</a></span>
+  </div>
+</header>
+
+<ol class="feed">
+  {%- for post in site.posts %}
+  {%- assign n = site.posts.size | minus: forloop.index0 %}
+  <li class="entry" data-type="{{ post.type }}" id="{{ post.slug }}">
+    <div class="entry-meta">
+      <span class="entry-num">{{ n }}</span>
+      <span class="badge badge-{{ post.type }}">{{ post.type }}</span>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    </div>
+    {%- if post.type == "note" %}
+    <div class="entry-body prose">{{ post.content }}</div>
+    <p class="entry-foot">
+      <a class="permalink" href="{{ post.url | relative_url }}" title="Permalink: {{ post.title | escape }}">#</a>
+      {% include tags.html tags=post.tags %}
+      {% include share.html url=post.url title=post.title %}
+    </p>
+    {%- else %}
+    <h2 class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <a class="permalink" href="{{ post.url | relative_url }}" title="Permalink: {{ post.title | escape }}" aria-hidden="true" tabindex="-1">#</a></h2>
+    <p class="entry-excerpt">{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 260 }}</p>
+    <p class="entry-foot">
+      <a class="more" href="{{ post.url | relative_url }}">Continue reading →</a>
+      {% include tags.html tags=post.tags %}
+      {% include share.html url=post.url title=post.title %}
+    </p>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ol>
+<p class="feed-empty"{% if site.posts.size > 0 %} hidden{% endif %}>Nothing here yet.</p>
+<p class="end-of-feed">End of feed.</p>

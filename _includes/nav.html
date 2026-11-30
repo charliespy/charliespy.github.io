@@ -1,0 +1,14 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="prompt">~/</span>charlie</a>
+    <nav aria-label="Main">
+      <a href="{{ '/' | relative_url }}" {% if page.nav == "home" %}aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/blog/' | relative_url }}" {% if page.nav == "blog" or page.layout == "post" %}aria-current="page"{% endif %}>Blog</a>
+      <a href="{{ '/misc/' | relative_url }}" {% if page.nav == "misc" %}aria-current="page"{% endif %}>Misc</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+      <span class="icon-sun">{% include icon.html name="sun" %}</span>
+      <span class="icon-moon">{% include icon.html name="moon" %}</span>
+    </button>
+  </div>
+</header>

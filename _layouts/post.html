@@ -1,0 +1,73 @@
+---
+layout: default
+main_class: page post-page
+---
+{%- assign abs = page.url | absolute_url -%}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">home</a> / <a href="{{ '/blog/' | relative_url }}">blog</a> / <span>{{ page.title }}</span></nav>
+
+<article class="post">
+  <header class="post-head">
+    <p class="post-meta"><span class="badge badge-{{ page.type }}">{{ page.type }}</span> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time></p>
+    <h1>{{ page.title }}</h1>
+    <p class="byline">by {{ site.author.name }} · {% include share.html url=page.url title=page.title %}</p>
+  </header>
+
+  <div class="prose post-body">
+    {{ content }}
+  </div>
+
+  <footer class="post-foot">
+    {%- if page.tags.size > 0 %}<p class="topics"><span class="label">topics</span> {% include tags.html tags=page.tags %}</p>{% endif %}
+
+    <details class="cite">
+      <summary>cite this post</summary>
+      {%- assign y = page.date | date: "%Y" -%}
+      {%- assign key_slug = page.slug | replace: "-", "" -%}
+      {%- assign t_html = page.title | escape -%}
+      {%- assign t_tex = page.title | replace: "&", "\\&" | replace: "%", "\%" | replace: "_", "\_" | replace: "#", "\#" | replace: "$", "\$" | escape -%}
+      {%- assign mla_months = "Jan.,Feb.,Mar.,Apr.,May,June,July,Aug.,Sept.,Oct.,Nov.,Dec." | split: "," -%}
+      {%- assign m_idx = page.date | date: "%-m" | minus: 1 -%}
+      <div class="cite-tabs">
+        <div class="cite-formats" role="group" aria-label="Citation format">
+          <button type="button" aria-pressed="true" data-cite="apa">APA</button>
+          <button type="button" aria-pressed="false" data-cite="mla">MLA</button>
+          <button type="button" aria-pressed="false" data-cite="bibtex">BibTeX</button>
+        </div>
+        <button type="button" class="copy">copy</button>
+      </div>
+      <div class="cite-panel" data-cite-panel="apa"><pre>{{ site.author.last }}, {{ site.author.first | slice: 0 }}. ({{ y }}, {{ page.date | date: "%B %-d" }}). {{ t_html }}. {{ site.title }}. {{ abs }}</pre></div>
+      <div class="cite-panel" data-cite-panel="mla" hidden><pre>{{ site.author.last }}, {{ site.author.first }}. "{{ t_html }}." {{ site.title }}, {{ page.date | date: "%-d" }} {{ mla_months[m_idx] }} {{ y }}, {{ abs }}.</pre></div>
+      <div class="cite-panel" data-cite-panel="bibtex" hidden><pre>@misc{% raw %}{{% endraw %}{{ site.author.last | downcase }}{{ y }}{{ key_slug }},
+  author       = {% raw %}{{% endraw %}{{ site.author.last }}, {{ site.author.first }}{% raw %}}{% endraw %},
+  title        = {% raw %}{{% endraw %}{{ t_tex }}{% raw %}}{% endraw %},
+  year         = {% raw %}{{% endraw %}{{ y }}{% raw %}}{% endraw %},
+  month        = {{ page.date | date: "%b" | downcase }},
+  howpublished = {% raw %}{\url{{% endraw %}{{ abs }}{% raw %}}}{% endraw %}
+}</pre></div>
+    </details>
+
+    {%- if page.previous or page.next %}
+    <nav class="prevnext" aria-label="More posts">
+      {%- if page.next %}<a class="newer" href="{{ page.next.url | relative_url }}"><span>← newer</span>{{ page.next.title }}</a>{% else %}<span></span>{% endif %}
+      {%- if page.previous %}<a class="older" href="{{ page.previous.url | relative_url }}"><span>older →</span>{{ page.previous.title }}</a>{% endif %}
+    </nav>
+    {%- endif %}
+
+    {%- assign related = "" | split: "" -%}
+    {%- for p in site.posts -%}
+      {%- if p.url != page.url and related.size < 3 -%}
+        {%- assign shared = false -%}
+        {%- for t in p.tags -%}{%- if page.tags contains t -%}{%- assign shared = true -%}{%- endif -%}{%- endfor -%}
+        {%- if shared -%}{%- assign related = related | push: p -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if related.size > 0 %}
+    <section class="related">
+      <h2>related</h2>
+      <ul>{% for p in related %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time></li>{% endfor %}</ul>
+    </section>
+    {%- endif %}
+
+    <p class="back"><a href="{{ '/blog/' | relative_url }}">← all posts</a></p>
+  </footer>
+</article>
