@@ -1,0 +1,16 @@
+---
+layout: default
+title: Misc
+nav: misc
+permalink: /misc/
+---
+{% include page-header.html title="Misc" lede="What I do when I'm not at a keyboard." %}
+
+<section class="block">
+  {% include section-head.html title="Hobbies" id="hobbies" %}
+  <dl class="hobbies">
+    {%- for h in site.data.misc.hobbies %}
+    <div><dt>{{ h.name }}</dt><dd>{{ h.text }}</dd></div>
+    {%- endfor %}
+  </dl>
+</section>

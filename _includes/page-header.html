@@ -1,0 +1,21 @@
+{%- comment -%}
+  One header for every page. Params: title (required), lede, photo (true to show the portrait + links).
+{%- endcomment -%}
+<header class="page-header{% if include.photo %} has-photo{% endif %}">
+  {%- if include.photo %}
+  <img class="portrait" src="{{ site.author.photo | relative_url }}" alt="Portrait of {{ site.author.name }}" width="160" height="160">
+  {%- endif %}
+  <div class="page-header-text">
+    <h1>{{ include.title }}</h1>
+    {%- if include.lede %}
+    <p class="lede">{{ include.lede }}</p>
+    {%- endif %}
+    {%- if include.photo %}
+    <ul class="social" aria-label="Links">
+      {%- for l in site.links %}
+      <li><a href="{{ l.url }}" {% unless l.icon == "email" %}target="_blank" rel="noopener"{% endunless %} aria-label="{{ l.name }}" title="{{ l.name }}">{% include icon.html name=l.icon %}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</header>

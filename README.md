@@ -1,3 +1,42 @@
 # charliespy.github.io
 
-Personal website of Charlie Sun.
+Personal website of Charlie Sun, live at <https://charliespy.github.io>. Built with
+[Jekyll](https://jekyllrb.com/) and deployed by GitHub Actions on every push to `main`.
+
+## Editing content
+
+Most content lives in plain data files, so you rarely need to touch HTML:
+
+| What | Where |
+|---|---|
+| Name, tagline, email, social links | `_config.yml` |
+| About text | `index.html` (the "About" section) |
+| Publications | `_data/publications.yml` (empty; copy the commented example) |
+| Projects | `_data/projects.yml` |
+| Experience | `_data/experience.yml` |
+| Hobbies | `_data/misc.yml` |
+| Photo and images | `assets/img/` |
+
+## Writing a blog post
+
+Add a Markdown file to `_posts/` named `YYYY-MM-DD-some-slug.md`:
+
+```markdown
+---
+title: My post title
+type: piece          # "piece" for a longer post, "note" for a short one
+tags: [agents, hci]
+description: Optional one-line summary shown in the feed.
+---
+Post body in Markdown.
+```
+
+Notes are shown in full in the feed; pieces show a short excerpt with "Continue reading".
+The post appears at `/blog/some-slug/`, in the RSS feed (`/feed.xml`) and on the topics page.
+
+## Running locally
+
+```bash
+bundle install
+bundle exec jekyll serve      # http://localhost:4000
+```

@@ -1,0 +1,9 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© {{ site.time | date: "%Y" }} {{ site.author.name }}</span>
+    <span class="dot" aria-hidden="true">·</span>
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    <span class="dot" aria-hidden="true">·</span>
+    <a href="{{ '/feed.xml' | relative_url }}" class="rss">{% include icon.html name="rss" %}RSS</a>
+  </div>
+</footer>

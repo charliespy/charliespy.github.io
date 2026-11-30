@@ -1,0 +1,5 @@
+hobbies:
+  - { name: Rock climbing, text: "Every route is a small puzzle you solve with your whole body." }
+  - { name: Golf, text: "Patient practice where small adjustments add up, and a good excuse to spend a morning outside." }
+  - { name: Badminton, text: "Fast rallies with friends, and the best way to end a long week." }
+  - { name: Skiing, text: "Chasing fresh snow whenever winter allows." }

@@ -1,0 +1,22 @@
+---
+layout: default
+title: Topics
+nav: blog
+permalink: /blog/tags/
+---
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ '/blog/' | relative_url }}">Blog</a> / <span>Topics</span></nav>
+{% include page-header.html title="Topics" lede="Every post, grouped by what it's about." %}
+{%- assign tags = site.tags | sort %}
+<ul class="tag-cloud">
+  {%- for t in tags %}<li><a href="#{{ t[0] | slugify }}">#{{ t[0] }} <span>{{ t[1].size }}</span></a></li>{% endfor %}
+</ul>
+{%- for t in tags %}
+<section class="tag-group" id="{{ t[0] | slugify }}">
+  <h2>#{{ t[0] }}</h2>
+  <ul>
+    {%- for post in t[1] %}
+    <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time> <span class="badge badge-{{ post.type }}">{{ post.type }}</span> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}

@@ -1,0 +1,3 @@
+{%- if include.tags.size > 0 -%}
+<span class="tags">{% for t in include.tags %}<a href="{{ '/blog/tags/' | relative_url }}#{{ t | slugify }}">#{{ t }}</a>{% endfor %}</span>
+{%- endif -%}
