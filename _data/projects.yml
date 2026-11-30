@@ -2,7 +2,7 @@
 # Fields: title, period, summary, role, image (optional), links (list of {name, url})
 - title: MyBench
   period: "2026 — now"
-  image: /assets/img/proj-mybench.png
+  image: /assets/img/proj-mybench.webp
   summary: >-
     A desktop app that turns AI coding work you've already done in Claude Code and Codex
     into personal benchmarks, then blind-compares models and agents on them. Results
@@ -16,7 +16,7 @@
 
 - title: AI Coding Gym
   period: "2026"
-  image: /assets/img/proj-aicodinggym.png
+  image: /assets/img/proj-aicodinggym.webp
   summary: >-
     A practice platform that turns benchmarks where the best AIs still fail into a
     training gym for human–AI collaboration.

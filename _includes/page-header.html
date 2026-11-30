@@ -3,7 +3,10 @@
 {%- endcomment -%}
 <header class="page-header{% if include.photo %} has-photo{% endif %}">
   {%- if include.photo %}
-  <img class="portrait" src="{{ site.author.photo | relative_url }}" alt="Portrait of {{ site.author.name }}" width="160" height="160">
+  <picture>
+    <source srcset="{{ site.author.photo_webp | relative_url }}" type="image/webp">
+    <img class="portrait" src="{{ site.author.photo | relative_url }}" alt="Photo of {{ site.author.name }}" width="160" height="160" fetchpriority="high">
+  </picture>
   {%- endif %}
   <div class="page-header-text">
     <h1>{{ include.title }}</h1>

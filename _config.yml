@@ -5,7 +5,9 @@ author:
   first: Charlie
   tagline: "Forward Deployed Engineer @C3 AI, Data Science @UCSD"
   email: p3sun@ucsd.edu
-  photo: /assets/img/profile.jpg
+  photo: /assets/img/charlie-sun.jpg
+  photo_webp: /assets/img/charlie-sun.webp
+  og_image: /assets/img/og-card.jpg
 # Used as the home page <title> and in search results.
 seo_title: "Charlie Sun — Forward Deployed Engineer at C3 AI"
 description: "Charlie Sun is a Forward Deployed Engineer at C3 AI and a UC San Diego Data Science grad who builds AI agent tools and cares about alignment and HCI."

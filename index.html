@@ -11,7 +11,7 @@ nav: home
 <section class="block">
   {% include section-head.html title="About" id="about" %}
   <div class="prose">
-    <p>I'm a Forward Deployed Engineer at <strong>C3 AI</strong>. I build AI and data systems for enterprise customers like AMD, from the data warehouse all the way up to the app. I graduated from <strong>UC San Diego</strong> in 2026 with a B.S. in Data Science.</p>
+    <p>I'm Charlie Sun, a Forward Deployed Engineer at <strong>C3 AI</strong>. I build AI and data systems for enterprise customers like AMD, from the data warehouse all the way up to the app. I graduated from <strong>UC San Diego</strong> in 2026 with a B.S. in Data Science.</p>
     <p>I'm interested in:</p>
     <ul class="interests">
       <li><strong>AI Alignment</strong> — making sure AI systems do what people actually intend.</li>
@@ -48,7 +48,7 @@ nav: home
   <ol class="cards projects">
     {%- for p in site.data.projects %}
     <li class="card{% unless p.image %} no-img{% endunless %}">
-      {%- if p.image %}{% if p.links.size > 0 %}<a class="card-img-link" href="{{ p.links[0].url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="card-img" src="{{ p.image | relative_url }}" alt="" loading="lazy"></a>{% else %}<img class="card-img" src="{{ p.image | relative_url }}" alt="" loading="lazy">{% endif %}{% endif %}
+      {%- if p.image %}{% if p.links.size > 0 %}<a class="card-img-link" href="{{ p.links[0].url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="card-img" src="{{ p.image | relative_url }}" alt="Screenshot of the {{ p.title }} website" loading="lazy" width="560" height="350"></a>{% else %}<img class="card-img" src="{{ p.image | relative_url }}" alt="Screenshot of {{ p.title }}" loading="lazy" width="560" height="350">{% endif %}{% endif %}
       <div class="card-body">
         <p class="card-meta">{{ p.period }}</p>
         <h3>{{ p.title }}</h3>
