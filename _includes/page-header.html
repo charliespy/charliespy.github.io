@@ -13,7 +13,7 @@
     {%- if include.photo %}
     <ul class="social" aria-label="Links">
       {%- for l in site.links %}
-      <li><a href="{{ l.url }}" {% unless l.icon == "email" %}target="_blank" rel="noopener"{% endunless %} aria-label="{{ l.name }}" title="{{ l.name }}">{% include icon.html name=l.icon %}</a></li>
+      <li><a href="{{ l.url }}" {% unless l.icon == "email" %}target="_blank" rel="me noopener"{% endunless %} aria-label="{{ l.name }}" title="{{ l.name }}">{% include icon.html name=l.icon %}</a></li>
       {%- endfor %}
     </ul>
     {%- endif %}

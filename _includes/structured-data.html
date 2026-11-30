@@ -1,0 +1,66 @@
+{%- comment -%}
+  schema.org data so search engines know this site is about one person, Charlie Sun,
+  and which other profiles (GitHub, LinkedIn, X) are also him.
+{%- endcomment -%}
+{%- assign same_as = "" | split: "" -%}
+{%- for l in site.links -%}{%- unless l.icon == "email" -%}{%- assign same_as = same_as | push: l.url -%}{%- endunless -%}{%- endfor -%}
+{%- capture person -%}
+{
+  "@type": "Person",
+  "@id": {{ "/#person" | absolute_url | jsonify }},
+  "name": {{ site.author.name | jsonify }},
+  "givenName": {{ site.author.first | jsonify }},
+  "familyName": {{ site.author.last | jsonify }},
+  "url": {{ "/" | absolute_url | jsonify }},
+  "image": {{ site.author.photo | absolute_url | jsonify }},
+  "jobTitle": "Forward Deployed Engineer",
+  "worksFor": { "@type": "Organization", "name": {{ site.employer.name | jsonify }}, "url": {{ site.employer.url | jsonify }} },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ site.school.name | jsonify }}, "url": {{ site.school.url | jsonify }} },
+  "knowsAbout": ["AI alignment", "Human–computer interaction", "AI agents", "Machine learning", "Data engineering"],
+  "sameAs": {{ same_as | jsonify }}
+}
+{%- endcapture -%}
+<script type="application/ld+json">
+{%- if page.layout == "post" %}
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "keywords": {{ page.tags | jsonify }},
+  "author": {{ person }}
+}
+{%- elsif page.url == "/" %}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": {{ "/" | absolute_url | jsonify }},
+      "url": {{ "/" | absolute_url | jsonify }},
+      "name": {{ site.seo_title | jsonify }},
+      "mainEntity": { "@id": {{ "/#person" | absolute_url | jsonify }} }
+    },
+    {{ person }},
+    {
+      "@type": "WebSite",
+      "@id": {{ "/#website" | absolute_url | jsonify }},
+      "url": {{ "/" | absolute_url | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "author": { "@id": {{ "/#person" | absolute_url | jsonify }} }
+    }
+  ]
+}
+{%- else %}
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "name": {{ page.title | default: site.title | jsonify }},
+  "author": { "@id": {{ "/#person" | absolute_url | jsonify }} }
+}
+{%- endif %}
+</script>
