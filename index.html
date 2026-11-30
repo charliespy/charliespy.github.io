@@ -2,14 +2,14 @@
 layout: default
 nav: home
 ---
-{% include profile.html %}
+{% include page-header.html title=site.author.name lede=site.author.tagline photo=true %}
 
 <nav class="toc" aria-label="On this page">
   <a href="#about">About</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
 </nav>
 
 <section class="block">
-  {% include section-head.html num="01" title="About" id="about" %}
+  {% include section-head.html title="About" id="about" %}
   <div class="prose">
     <p>I'm a Forward Deployed Engineer at <strong>C3 AI</strong>. I build AI and data systems for enterprise customers like AMD, from the data warehouse all the way up to the app. I graduated from <strong>UC San Diego</strong> in 2026 with a B.S. in Data Science.</p>
     <p>I'm interested in:</p>
@@ -21,7 +21,7 @@ nav: home
 </section>
 
 <section class="block">
-  {% include section-head.html num="02" title="Publications" id="publications" %}
+  {% include section-head.html title="Publications" id="publications" %}
   {%- if site.data.publications.size > 0 %}
   <ol class="cards">
     {%- for p in site.data.publications %}
@@ -33,7 +33,7 @@ nav: home
         {%- capture me %}<strong>{{ site.author.name }}</strong>{% endcapture %}
         <p class="authors">{{ p.authors | replace: site.author.name, me }}</p>
         {%- if p.summary %}<p>{{ p.summary }}</p>{% endif %}
-        {%- if p.links.size > 0 %}<p class="card-links">{% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }} ↗</a>{% endfor %}</p>{% endif %}
+        {%- if p.links.size > 0 %}<p class="card-links">{% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% endfor %}</p>{% endif %}
       </div>
     </li>
     {%- endfor %}
@@ -44,8 +44,8 @@ nav: home
 </section>
 
 <section class="block">
-  {% include section-head.html num="03" title="Projects" id="projects" %}
-  <ol class="cards">
+  {% include section-head.html title="Projects" id="projects" %}
+  <ol class="cards projects">
     {%- for p in site.data.projects %}
     <li class="card{% unless p.image %} no-img{% endunless %}">
       {%- if p.image %}{% if p.links.size > 0 %}<a class="card-img-link" href="{{ p.links[0].url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="card-img" src="{{ p.image | relative_url }}" alt="" loading="lazy"></a>{% else %}<img class="card-img" src="{{ p.image | relative_url }}" alt="" loading="lazy">{% endif %}{% endif %}
@@ -53,8 +53,8 @@ nav: home
         <p class="card-meta">{{ p.period }}</p>
         <h3>{{ p.title }}</h3>
         <p>{{ p.summary }}</p>
-        {%- if p.role %}<p class="role"><span class="label">My part</span> {{ p.role }}</p>{% endif %}
-        {%- if p.links.size > 0 %}<p class="card-links">{% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }} ↗</a>{% endfor %}</p>{% endif %}
+        {%- if p.role %}<p class="role"><span class="label">My part:</span> {{ p.role }}</p>{% endif %}
+        {%- if p.links.size > 0 %}<p class="card-links">{% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% endfor %}</p>{% endif %}
       </div>
     </li>
     {%- endfor %}
@@ -62,12 +62,12 @@ nav: home
 </section>
 
 <section class="block">
-  {% include section-head.html num="04" title="Experience" id="experience" %}
+  {% include section-head.html title="Experience" id="experience" %}
   <ol class="timeline">
     {%- for e in site.data.experience %}
     <li>
       <div class="tl-head">
-        <h3>{{ e.org }} <span class="role-name">— {{ e.role }}</span></h3>
+        <h3>{{ e.org }} <span class="role-name">{{ e.role }}</span></h3>
         <span class="dates">{{ e.dates }}</span>
       </div>
       <ul>

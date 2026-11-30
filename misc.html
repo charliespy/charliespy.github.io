@@ -4,11 +4,13 @@ title: Misc
 nav: misc
 permalink: /misc/
 ---
-<section class="block block-first">
-  {% include section-head.html num="01" title="Hobbies" id="hobbies" %}
-  <ul class="hobbies">
+{% include page-header.html title="Misc" lede="What I do when I'm not at a keyboard." %}
+
+<section class="block">
+  {% include section-head.html title="Hobbies" id="hobbies" %}
+  <dl class="hobbies">
     {%- for h in site.data.misc.hobbies %}
-    <li><span class="emoji" aria-hidden="true">{{ h.emoji }}</span><div><h3>{{ h.name }}</h3><p>{{ h.text }}</p></div></li>
+    <div><dt>{{ h.name }}</dt><dd>{{ h.text }}</dd></div>
     {%- endfor %}
-  </ul>
+  </dl>
 </section>

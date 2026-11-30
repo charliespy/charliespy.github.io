@@ -3,13 +3,12 @@ layout: default
 main_class: page post-page
 ---
 {%- assign abs = page.url | absolute_url -%}
-<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">home</a> / <a href="{{ '/blog/' | relative_url }}">blog</a> / <span>{{ page.title }}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ '/blog/' | relative_url }}">Blog</a> / <span>{{ page.title }}</span></nav>
 
 <article class="post">
-  <header class="post-head">
-    <p class="post-meta"><span class="badge badge-{{ page.type }}">{{ page.type }}</span> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time></p>
+  <header class="page-header post-head">
     <h1>{{ page.title }}</h1>
-    <p class="byline">by {{ site.author.name }} · {% include share.html url=page.url title=page.title %}</p>
+    <p class="byline">By {{ site.author.name }} <span class="dot" aria-hidden="true">·</span> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-{{ page.type }}">{{ page.type }}</span> <span class="dot" aria-hidden="true">·</span> {% include share.html url=page.url title=page.title %}</p>
   </header>
 
   <div class="prose post-body">
@@ -17,10 +16,10 @@ main_class: page post-page
   </div>
 
   <footer class="post-foot">
-    {%- if page.tags.size > 0 %}<p class="topics"><span class="label">topics</span> {% include tags.html tags=page.tags %}</p>{% endif %}
+    {%- if page.tags.size > 0 %}<p class="topics"><span class="label">Topics</span> {% include tags.html tags=page.tags %}</p>{% endif %}
 
     <details class="cite">
-      <summary>cite this post</summary>
+      <summary>Cite this post</summary>
       {%- assign y = page.date | date: "%Y" -%}
       {%- assign key_slug = page.slug | replace: "-", "" -%}
       {%- assign t_html = page.title | escape -%}
@@ -33,7 +32,7 @@ main_class: page post-page
           <button type="button" aria-pressed="false" data-cite="mla">MLA</button>
           <button type="button" aria-pressed="false" data-cite="bibtex">BibTeX</button>
         </div>
-        <button type="button" class="copy">copy</button>
+        <button type="button" class="copy">Copy</button>
       </div>
       <div class="cite-panel" data-cite-panel="apa"><pre>{{ site.author.last }}, {{ site.author.first | slice: 0 }}. ({{ y }}, {{ page.date | date: "%B %-d" }}). {{ t_html }}. {{ site.title }}. {{ abs }}</pre></div>
       <div class="cite-panel" data-cite-panel="mla" hidden><pre>{{ site.author.last }}, {{ site.author.first }}. "{{ t_html }}." {{ site.title }}, {{ page.date | date: "%-d" }} {{ mla_months[m_idx] }} {{ y }}, {{ abs }}.</pre></div>
@@ -48,8 +47,8 @@ main_class: page post-page
 
     {%- if page.previous or page.next %}
     <nav class="prevnext" aria-label="More posts">
-      {%- if page.next %}<a class="newer" href="{{ page.next.url | relative_url }}"><span>← newer</span>{{ page.next.title }}</a>{% else %}<span></span>{% endif %}
-      {%- if page.previous %}<a class="older" href="{{ page.previous.url | relative_url }}"><span>older →</span>{{ page.previous.title }}</a>{% endif %}
+      {%- if page.next %}<a class="newer" href="{{ page.next.url | relative_url }}"><span>← Newer</span>{{ page.next.title }}</a>{% else %}<span></span>{% endif %}
+      {%- if page.previous %}<a class="older" href="{{ page.previous.url | relative_url }}"><span>Older →</span>{{ page.previous.title }}</a>{% endif %}
     </nav>
     {%- endif %}
 
@@ -63,11 +62,11 @@ main_class: page post-page
     {%- endfor -%}
     {%- if related.size > 0 %}
     <section class="related">
-      <h2>related</h2>
+      <h2>Related</h2>
       <ul>{% for p in related %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time></li>{% endfor %}</ul>
     </section>
     {%- endif %}
 
-    <p class="back"><a href="{{ '/blog/' | relative_url }}">← all posts</a></p>
+    <p class="back"><a href="{{ '/blog/' | relative_url }}">← All posts</a></p>
   </footer>
 </article>
