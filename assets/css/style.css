@@ -15,7 +15,7 @@
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --measure: 46rem;
+  --measure: 56rem;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -82,6 +82,7 @@ pre { background: var(--code-bg); padding: 1rem; border-radius: 8px; overflow-x:
 /* ---------- layout ---------- */
 .page { max-width: var(--measure); margin: 0 auto; padding: 2.5rem 1rem 3rem; }
 .block { margin-top: 3rem; }
+.block-first { margin-top: 0; }
 .section-head { display: flex; align-items: baseline; gap: .7rem; font-size: 1.55rem; margin: 0 0 1.1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
 .section-head .num { font: 500 .85rem var(--mono); color: var(--accent); }
 .section-head .slug { font: 400 .8rem var(--mono); color: var(--faint); margin-left: auto; }
@@ -141,8 +142,6 @@ pre { background: var(--code-bg); padding: 1rem; border-radius: 8px; overflow-x:
 .timeline ul li { margin: .3rem 0; }
 
 /* ---------- misc ---------- */
-.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
-.chips li { font-size: .92rem; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
 .hobbies { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 .hobbies li { display: flex; gap: .85rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; box-shadow: var(--shadow); }
 .hobbies .emoji { font-size: 1.6rem; line-height: 1; }

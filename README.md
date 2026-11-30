@@ -14,7 +14,7 @@ Most content lives in plain data files, so you rarely need to touch HTML:
 | Publications | `_data/publications.yml` (empty; copy the commented example) |
 | Projects | `_data/projects.yml` |
 | Experience | `_data/experience.yml` |
-| Coursework and hobbies | `_data/misc.yml` |
+| Hobbies | `_data/misc.yml` |
 | Photo and images | `assets/img/` |
 
 ## Writing a blog post
