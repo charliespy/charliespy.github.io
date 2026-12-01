@@ -1,6 +1,6 @@
 # charliespy.github.io
 
-Personal website of Charlie Sun, live at <https://charliespy.github.io>. Built with
+Personal website of Charlie Sun, live at <https://charliesun.io>. Built with
 [Jekyll](https://jekyllrb.com/) and deployed by GitHub Actions on every push to `main`.
 
 ## Editing content
