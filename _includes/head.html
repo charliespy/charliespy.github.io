@@ -36,9 +36,9 @@
 <meta name="twitter:image" content="{{ site.author.og_image | absolute_url }}">
 <meta name="twitter:site" content="@{{ site.x_handle }}">
 <meta name="twitter:creator" content="@{{ site.x_handle }}">
-{%- if site.google_site_verification != "" %}
-<meta name="google-site-verification" content="{{ site.google_site_verification }}">
-{%- endif %}
+{%- for code in site.google_site_verification %}
+<meta name="google-site-verification" content="{{ code }}">
+{%- endfor %}
 {% include structured-data.html %}
 <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
