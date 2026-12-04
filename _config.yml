@@ -26,6 +26,8 @@ links:
   - { name: GitHub, url: "https://github.com/charliespy", icon: github }
   - { name: LinkedIn, url: "https://www.linkedin.com/in/charlienus/", icon: linkedin }
   - { name: X, url: "https://x.com/charlie_nus", icon: x }
+  - { name: Google Scholar, url: "https://scholar.google.com/citations?user=Py_2ygEAAAAJ", icon: scholar }
+  - { name: OpenReview, url: "https://openreview.net/profile?id=~Charlie_Sun1", icon: openreview }
   - { name: Email, url: "mailto:p3sun@ucsd.edu", icon: email }
 
 permalink: /blog/:title/

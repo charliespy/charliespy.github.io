@@ -105,7 +105,7 @@ time, .entry-num, .dates { font-variant-numeric: tabular-nums; }
 .page-header .lede { margin: .6rem 0 0; font-size: 1.15rem; color: var(--muted); max-width: 40rem; }
 .page-header.has-photo { display: flex; align-items: center; gap: 2rem; }
 .portrait { width: 160px; height: 160px; border-radius: 12px; object-fit: cover; flex: none; background: var(--surface); box-shadow: var(--shadow); }
-.social { list-style: none; display: flex; gap: .5rem; padding: 0; margin: 1.1rem 0 0; }
+.social { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1.1rem 0 0; }
 .social a {
   display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 8px;
   color: var(--muted); border: 1px solid var(--line); background: var(--surface); transition: color .15s, border-color .15s;

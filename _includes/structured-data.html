@@ -1,6 +1,6 @@
 {%- comment -%}
   schema.org data so search engines know this site is about one person, Charlie Sun,
-  and which other profiles (GitHub, LinkedIn, X) are also him.
+  and which other profiles (every non-email entry in site.links) are also him.
 {%- endcomment -%}
 {%- assign same_as = "" | split: "" -%}
 {%- for l in site.links -%}{%- unless l.icon == "email" -%}{%- assign same_as = same_as | push: l.url -%}{%- endunless -%}{%- endfor -%}
