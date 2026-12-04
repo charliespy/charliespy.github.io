@@ -16,6 +16,7 @@ Most content lives in plain data files, so you rarely need to touch HTML:
 | Experience | `_data/experience.yml` |
 | Hobbies | `_data/misc.yml` |
 | Photo and images | `assets/img/` |
+| Site icon (favicon) | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `assets/img/icons/`; rebuild all of them with `tools/favicon/make_favicons.py` (setup steps at the top of that file) |
 
 ## Writing a blog post
 

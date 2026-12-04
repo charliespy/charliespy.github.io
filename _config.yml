@@ -55,3 +55,4 @@ exclude:
   - vendor
   - .claude
   - .github
+  - tools
