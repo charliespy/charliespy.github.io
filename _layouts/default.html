@@ -7,6 +7,9 @@
   <a class="skip" href="#main">Skip to content</a>
   {% include nav.html %}
   <main id="main" class="{{ page.main_class | default: 'page' }}">
+    {%- if page.crumbs %}
+    {% include crumbs.html %}
+    {%- endif %}
     {{ content }}
   </main>
   {% include footer.html %}

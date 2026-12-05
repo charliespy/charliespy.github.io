@@ -1,6 +1,7 @@
 # Work experience, newest first.
 - role: Forward Deployed Engineer
   org: C3 AI
+  org_url: "https://c3.ai"  # used in the schema.org data
   dates: "Apr 2026 — Present"
   bullets:
     - "Building AMD's AI pricing app end to end, from a model-ready data layer over 20+ Snowflake tables and 10M+ rows up to the app itself."

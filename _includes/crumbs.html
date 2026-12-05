@@ -1,0 +1,7 @@
+{%- comment -%}
+  Visible "Home / Blog / this page" trail. Shown by the default layout on pages with
+  `crumbs: true` (all posts, via _config.yml defaults, and the Topics page); the same flag
+  adds the matching BreadcrumbList in structured-data.html, so the two always agree.
+  The parent is always Blog, so only use the flag on pages under /blog/.
+{%- endcomment -%}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ '/blog/' | relative_url }}">Blog</a> / <span>{{ page.title | default: site.title | escape }}</span></nav>

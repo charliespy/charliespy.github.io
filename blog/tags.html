@@ -1,10 +1,11 @@
 ---
 layout: default
 title: Topics
+description: "Every blog post by Charlie Sun on charliesun.io, grouped by topic."
 nav: blog
 permalink: /blog/tags/
+crumbs: true
 ---
-<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ '/blog/' | relative_url }}">Blog</a> / <span>Topics</span></nav>
 {% include page-header.html title="Topics" lede="Every post, grouped by what it's about." %}
 {%- assign tags = site.tags | sort %}
 <ul class="tag-cloud">
