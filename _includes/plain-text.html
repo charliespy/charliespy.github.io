@@ -1,13 +1,6 @@
 {%- comment -%}
-  Plain text from HTML: strips tags, collapses whitespace and turns common HTML codes
-  (which strip_html leaves behind) back into characters. Use with capture:
-  {% capture t %}{% include plain-text.html text=... %}{% endcapture %}
+  Plain text from HTML: strips tags, turns HTML codes back into characters (see
+  _plugins/html_unescape.rb) and collapses whitespace, non-breaking spaces included.
+  Use with capture: {% capture t %}{% include plain-text.html text=... %}{% endcapture %}
 {%- endcomment -%}
-{{- include.text | strip_html | normalize_whitespace
-  | replace: "&nbsp;", " " | replace: "&#160;", " "
-  | replace: "&mdash;", "—" | replace: "&#8212;", "—" | replace: "&ndash;", "–" | replace: "&#8211;", "–"
-  | replace: "&hellip;", "…" | replace: "&#8230;", "…"
-  | replace: "&lsquo;", "‘" | replace: "&#8216;", "‘" | replace: "&rsquo;", "’" | replace: "&#8217;", "’"
-  | replace: "&ldquo;", "“" | replace: "&#8220;", "“" | replace: "&rdquo;", "”" | replace: "&#8221;", "”"
-  | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&#x27;", "'"
-  | replace: "&amp;", "&" -}}
+{{- include.text | strip_html | html_unescape | replace: " ", " " | normalize_whitespace | strip -}}

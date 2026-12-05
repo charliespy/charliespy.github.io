@@ -50,7 +50,7 @@
 <meta property="profile:last_name" content="{{ site.author.last }}">
 {%- endif %}
 <meta name="author" content="{{ site.author.name }}">
-{%- if page.url == "/404.html" %}
+{%- if page.noindex %}
 <meta name="robots" content="noindex">
 {%- endif %}
 <meta name="twitter:card" content="summary_large_image">

@@ -15,7 +15,8 @@ sitemap: false
 
 - Website: {{ "/" | absolute_url }}
 {%- assign job = site.data.experience.first %}
-{%- if job.dates contains "Present" %}
+{%- assign job_dates = job.dates | downcase %}
+{%- if job_dates contains "present" or job_dates contains "now" %}
 - Current role: {{ job.role }} at {{ job.org }} ({{ job.dates }})
 {%- endif %}
 {%- if site.school.degree and site.school.year %}
@@ -43,7 +44,7 @@ sitemap: false
 
 ## Projects
 {% for p in site.data.projects %}
-- {% if p.links.size > 0 %}[{{ p.title }}]({{ p.links.first.url }}){% else %}{{ p.title }}{% endif %}: {% capture summary %}{% include plain-text.html text=p.summary %}{% endcapture %}{{ summary }}
+- {% if p.links.size > 0 %}[{{ p.title | replace: "[", "\[" | replace: "]", "\]" }}]({{ p.links.first.url }}){% else %}{{ p.title }}{% endif %}: {% capture summary %}{% include plain-text.html text=p.summary %}{% endcapture %}{{ summary }}
 {%- endfor %}
 
 ## Profiles

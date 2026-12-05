@@ -16,10 +16,10 @@
   "url": {{ "/" | absolute_url | jsonify }},
   "image": {{ site.author.photo | absolute_url | jsonify }},
   "description": {{ site.description | jsonify }},
-  {%- comment -%} Current job = newest entry in _data/experience.yml, if its dates say "Present". {%- endcomment -%}
-  {%- assign job = site.data.experience.first %}{% if job.dates contains "Present" %}
+  {%- comment -%} Current job = newest entry in _data/experience.yml, if its dates end in "Present" or "now". {%- endcomment -%}
+  {%- assign job = site.data.experience.first %}{% assign job_dates = job.dates | downcase %}{% if job_dates contains "present" or job_dates contains "now" %}
   "jobTitle": {{ job.role | jsonify }},
-  "worksFor": { "@type": "Organization", "name": {{ job.org | jsonify }}{% if job.org == site.employer.name %}, "url": {{ site.employer.url | jsonify }}{% endif %} },{% endif %}
+  "worksFor": { "@type": "Organization", "name": {{ job.org | jsonify }}{% if job.org_url %}, "url": {{ job.org_url | jsonify }}{% endif %} },{% endif %}
   "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ site.school.name | jsonify }}, "url": {{ site.school.url | jsonify }} },
   "knowsAbout": {{ site.knows_about | jsonify }},
   "sameAs": {{ same_as | jsonify }}
@@ -90,9 +90,11 @@
       "@type": "WebPage",
       "url": {{ page.url | absolute_url | jsonify }},
       "name": {{ page.title | default: site.title | jsonify }},
+      {%- if page.description %}
       "description": {{ full_desc | jsonify }},
-      {%- comment -%} The 404 page (noindex) only points to the Person. {%- endcomment %}
-      "author": {% if page.url == "/404.html" %}{ "@id": {{ "/#person" | absolute_url | jsonify }} }{% else %}{{ person }}{% endif %}
+      {%- endif %}
+      {%- comment -%} Pages marked noindex (the 404 page) only point to the Person. {%- endcomment %}
+      "author": {% if page.noindex %}{ "@id": {{ "/#person" | absolute_url | jsonify }} }{% else %}{{ person }}{% endif %}
     }
     {%- if page.crumbs %},
     {{ breadcrumbs }}
@@ -100,7 +102,7 @@
   ]
 }
 {%- endif %}
-{%- endcapture %}
+{%- endcapture -%}
 <script type="application/ld+json">
-{{ ld | replace: "<", "\u003c" }}
+{{ ld | strip | replace: "<", "\u003c" }}
 </script>
