@@ -32,6 +32,13 @@ description: Optional one-line summary shown in the feed.
 Post body in Markdown.
 ```
 
+Each post gets its own link-preview card (the image X, LinkedIn and iMessage show), drawn on
+deploy by `tools/og/make_og_cards.py`. It uses the post title and a default graphic; optional
+`card_kicker`, `card_title`, `card_accent`, `card_art`, `card_labels` and `card_theme` front
+matter fine-tune it, and `image:` replaces it with your own picture (all listed at the top of
+that file). To see the cards locally, run `bundle exec jekyll build`, then that script, then
+`bundle exec jekyll serve` (setup steps at the top of the file).
+
 Notes are shown in full in the feed; pieces show a short excerpt with "Continue reading".
 The post appears at `/blog/some-slug/`, in the RSS feed (`/feed.xml`) and on the topics page.
 

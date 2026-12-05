@@ -8,18 +8,36 @@
   {%- assign page_title = site.title -%}
 {%- endif %}
 <title>{{ page_title }}</title>
+{%- comment -%} Link-preview image: the image: in the page's front matter, else a post's own
+  card if one has been drawn (listed in _data/og_cards.json by tools/og/make_og_cards.py),
+  else the site card. {%- endcomment -%}
+{%- capture og_image %}{% include own-image.html image=page.image %}{% endcapture -%}
+{%- if og_image != "" -%}
+  {%- assign og_alt = page.image.alt | default: page.image_alt | default: page.title | default: site.author.name -%}
+{%- else -%}
+  {%- assign og_image = site.author.og_image -%}
+  {%- assign og_alt = site.author.name | append: ", " | append: site.author.tagline -%}
+  {%- assign og_size = true -%}
+  {%- assign og_card = site.data.og_cards[page.slug] -%}
+  {%- if page.collection == "posts" and og_card -%}
+    {%- assign og_image = og_card.path -%}
+    {%- assign og_alt = og_card.alt -%}
+  {%- endif -%}
+{%- endif %}
 {%- assign desc = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 %}
 <meta name="description" content="{{ desc | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:title" content="{{ page_title | escape }}">
 <meta property="og:description" content="{{ desc | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
-<meta property="og:image" content="{{ site.author.og_image | absolute_url }}">
+<meta property="og:image" content="{{ og_image | absolute_url | escape }}">
+{%- if og_size %}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+{%- endif %}
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}profile{% endif %}">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:image:alt" content="{{ site.author.name }}, {{ site.author.tagline }}">
+<meta property="og:image:alt" content="{{ og_alt | escape }}">
 <meta property="og:locale" content="en_US">
 {%- if page.layout == 'post' %}
 <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
@@ -33,13 +51,14 @@
 <meta name="robots" content="noindex">
 {%- endif %}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{{ site.author.og_image | absolute_url }}">
+<meta name="twitter:image" content="{{ og_image | absolute_url | escape }}">
+<meta name="twitter:image:alt" content="{{ og_alt | escape }}">
 <meta name="twitter:site" content="@{{ site.x_handle }}">
 <meta name="twitter:creator" content="@{{ site.x_handle }}">
 {%- for code in site.google_site_verification %}
 <meta name="google-site-verification" content="{{ code }}">
 {%- endfor %}
-{% include structured-data.html %}
+{% include structured-data.html image=og_image %}
 <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">

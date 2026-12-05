@@ -31,6 +31,7 @@
   "url": {{ page.url | absolute_url | jsonify }},
   "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
   "keywords": {{ page.tags | jsonify }},
+  "image": {{ include.image | absolute_url | jsonify }},
   "author": {{ person }}
 }
 {%- elsif page.url == "/" %}

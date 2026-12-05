@@ -29,6 +29,33 @@ jobs:
       - run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+      # Draw each post's link-preview card into assets/img/og/ from the post list Jekyll just
+      # wrote (_site/og-cards.json), then build again so each post's page points to its card
+      # (the script lists them in _data/og_cards.json). The site builds in well under a second.
+      # Uses the Google Chrome already on the runner, so there is no browser to download.
+      # On main a failed card doesn't stop the deploy (that post falls back to the site card);
+      # on a pull request it fails the check, so problems show up before merging.
+      # Cards are named by a hash of everything that shapes them, so the latest saved set is
+      # restored and only new or changed cards are drawn (old ones are removed by the script).
+      - uses: actions/cache@v4
+        with:
+          path: assets/img/og
+          key: og-cards-${{ github.sha }}
+          restore-keys: og-cards-
+      - uses: actions/setup-python@v5
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/og/requirements.txt
+      - id: cards
+        run: pip install -r tools/og/requirements.txt && python tools/og/make_og_cards.py --channel chrome
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+      - if: steps.cards.outcome == 'failure'
+        run: echo "::error title=Link-preview cards::Some post cards failed; those posts use the site card. See the cards step."
+      - run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}" && rm -f _site/og-cards.json
+        env:
+          JEKYLL_ENV: production
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
 
