@@ -1,0 +1,13 @@
+{%- comment -%}
+  Plain text from HTML: strips tags, collapses whitespace and turns common HTML codes
+  (which strip_html leaves behind) back into characters. Use with capture:
+  {% capture t %}{% include plain-text.html text=... %}{% endcapture %}
+{%- endcomment -%}
+{{- include.text | strip_html | normalize_whitespace
+  | replace: "&nbsp;", " " | replace: "&#160;", " "
+  | replace: "&mdash;", "—" | replace: "&#8212;", "—" | replace: "&ndash;", "–" | replace: "&#8211;", "–"
+  | replace: "&hellip;", "…" | replace: "&#8230;", "…"
+  | replace: "&lsquo;", "‘" | replace: "&#8216;", "‘" | replace: "&rsquo;", "’" | replace: "&#8217;", "’"
+  | replace: "&ldquo;", "“" | replace: "&#8220;", "“" | replace: "&rdquo;", "”" | replace: "&#8221;", "”"
+  | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&#x27;", "'"
+  | replace: "&amp;", "&" -}}

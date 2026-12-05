@@ -17,7 +17,9 @@ google_site_verification:  # one code per Search Console property
   - "GuoIrX22BIYPL7La6gTAeU3XeEmaJWNDQSSiWE505R8"  # charliesun.io
 x_handle: charlie_nus
 employer: { name: C3 AI, url: "https://c3.ai" }
-school: { name: "University of California, San Diego", url: "https://ucsd.edu" }
+school: { name: "University of California, San Diego", url: "https://ucsd.edu", degree: "B.S. in Data Science", year: 2026 }
+# Topics Charlie knows about: used in the schema.org Person data and in llms.txt.
+knows_about: ["AI alignment", "Human–computer interaction", "AI agents", "Machine learning", "Data engineering"]
 url: "https://charliesun.io"
 baseurl: ""
 lang: en
@@ -46,7 +48,7 @@ feed:
 
 defaults:
   - scope: { path: "", type: posts }
-    values: { layout: post, type: piece }
+    values: { layout: post, type: piece, crumbs: true }
 
 exclude:
   - README.md

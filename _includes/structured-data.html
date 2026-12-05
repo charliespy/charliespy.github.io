@@ -1,6 +1,8 @@
 {%- comment -%}
   schema.org data so search engines know this site is about one person, Charlie Sun,
   and which other profiles (every non-email entry in site.links) are also him.
+  Uses full_desc from head.html and the image head.html passes in. Every "<" in the block is written as \u003c, so no
+  value (say, a post title) can end or confuse the <script> early.
 {%- endcomment -%}
 {%- assign same_as = "" | split: "" -%}
 {%- for l in site.links -%}{%- unless l.icon == "email" -%}{%- assign same_as = same_as | push: l.url -%}{%- endunless -%}{%- endfor -%}
@@ -13,26 +15,51 @@
   "familyName": {{ site.author.last | jsonify }},
   "url": {{ "/" | absolute_url | jsonify }},
   "image": {{ site.author.photo | absolute_url | jsonify }},
-  "jobTitle": "Forward Deployed Engineer",
-  "worksFor": { "@type": "Organization", "name": {{ site.employer.name | jsonify }}, "url": {{ site.employer.url | jsonify }} },
+  "description": {{ site.description | jsonify }},
+  {%- comment -%} Current job = newest entry in _data/experience.yml, if its dates say "Present". {%- endcomment -%}
+  {%- assign job = site.data.experience.first %}{% if job.dates contains "Present" %}
+  "jobTitle": {{ job.role | jsonify }},
+  "worksFor": { "@type": "Organization", "name": {{ job.org | jsonify }}{% if job.org == site.employer.name %}, "url": {{ site.employer.url | jsonify }}{% endif %} },{% endif %}
   "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ site.school.name | jsonify }}, "url": {{ site.school.url | jsonify }} },
-  "knowsAbout": ["AI alignment", "Human–computer interaction", "AI agents", "Machine learning", "Data engineering"],
+  "knowsAbout": {{ site.knows_about | jsonify }},
   "sameAs": {{ same_as | jsonify }}
 }
 {%- endcapture -%}
-<script type="application/ld+json">
+{%- comment -%} Home › Blog › this page, for pages that show crumbs.html (crumbs: true). {%- endcomment -%}
+{%- capture breadcrumbs -%}
+{
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ "/" | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": {{ "/blog/" | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 3, "name": {{ page.title | default: site.title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+  ]
+}
+{%- endcapture -%}
+{%- capture ld -%}
 {%- if page.layout == "post" %}
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": {{ page.title | jsonify }},
-  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-  "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
-  "url": {{ page.url | absolute_url | jsonify }},
-  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
-  "keywords": {{ page.tags | jsonify }},
-  "image": {{ include.image | absolute_url | jsonify }},
-  "author": {{ person }}
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": {{ page.url | absolute_url | append: "#article" | jsonify }},
+      "headline": {{ page.title | jsonify }},
+      "description": {{ full_desc | jsonify }},
+      "image": {{ include.image | absolute_url | jsonify }},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+      "keywords": {{ page.tags | jsonify }},
+      "inLanguage": {{ site.lang | jsonify }},
+      "author": {{ person }},
+      "publisher": { "@id": {{ "/#person" | absolute_url | jsonify }} }
+    }
+    {%- if page.crumbs %},
+    {{ breadcrumbs }}
+    {%- endif %}
+  ]
 }
 {%- elsif page.url == "/" %}
 {
@@ -58,10 +85,22 @@
 {%- else %}
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "url": {{ page.url | absolute_url | jsonify }},
-  "name": {{ page.title | default: site.title | jsonify }},
-  "author": { "@id": {{ "/#person" | absolute_url | jsonify }} }
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "url": {{ page.url | absolute_url | jsonify }},
+      "name": {{ page.title | default: site.title | jsonify }},
+      "description": {{ full_desc | jsonify }},
+      {%- comment -%} The 404 page (noindex) only points to the Person. {%- endcomment %}
+      "author": {% if page.url == "/404.html" %}{ "@id": {{ "/#person" | absolute_url | jsonify }} }{% else %}{{ person }}{% endif %}
+    }
+    {%- if page.crumbs %},
+    {{ breadcrumbs }}
+    {%- endif %}
+  ]
 }
 {%- endif %}
+{%- endcapture %}
+<script type="application/ld+json">
+{{ ld | replace: "<", "\u003c" }}
 </script>
