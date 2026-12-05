@@ -2,6 +2,11 @@
 title: "So, what does an FDE actually do?"
 description: "An FDE is a few jobs wearing one title. Which job you’re doing depends on where the project is."
 tags: [fde, career]
+card_kicker: "So, what does an"
+card_title: "FDE actually do?"
+card_accent: [FDE]
+card_art: venn
+card_labels: [sales, engineer, coach]
 ---
 *An FDE is a few jobs wearing one title. Which job you're doing depends on where the project is.*
 

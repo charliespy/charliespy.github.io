@@ -5,3 +5,7 @@ vendor/
 .bundle/
 .claude/
 .DS_Store
+# Post link-preview cards, drawn on deploy by tools/og/make_og_cards.py
+assets/img/og/
+_data/og_cards.json
+__pycache__/

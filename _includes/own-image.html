@@ -1,0 +1,19 @@
+{%- comment -%}
+  The image a page names in its front matter, as a path from the site root or a full URL, or
+  nothing. Accepts `image: /path.png`, `image: path.png` (also from the site root, as
+  jekyll-feed reads it) and `image: {path: ..., alt: ...}`. Used by head.html and og-cards.json,
+  so a post with its own image is never also given a card.
+  Usage: {% capture img %}{% include own-image.html image=page.image %}{% endcapture %}
+{%- endcomment -%}
+{%- assign own_img = include.image.path | default: include.image -%}
+{%- comment -%} A string has no .first; a map (with no path) or a list does. {%- endcomment -%}
+{%- if own_img and own_img.first == nil -%}
+  {%- assign own_img = own_img | strip -%}
+  {%- assign own_img_first = own_img | slice: 0 -%}
+  {%- if own_img != "" -%}
+    {%- assign own_img_two = own_img | slice: 0, 2 -%}
+    {%- if own_img_two == "//" -%}https:{{ own_img }}
+    {%- elsif own_img contains "://" or own_img_first == "/" -%}{{ own_img }}
+    {%- else -%}/{{ own_img }}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}

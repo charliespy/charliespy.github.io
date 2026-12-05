@@ -1,0 +1,23 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  Every post (slug, title and every card_* field), for tools/og/make_og_cards.py to draw a link-preview
+  card for. Jekyll writes this, so the list is exactly the posts it publishes (no drafts, no
+  future posts), with Jekyll's own slugs and titles. A post with its own image: gets no card (_includes/head.html uses the image;
+  both ask _includes/own-image.html). The workflow deletes this file from the built site.
+{%- endcomment %}
+[
+{%- assign sep = "" -%}
+{%- for p in site.posts -%}
+  {%- capture own %}{% include own-image.html image=p.image %}{% endcapture -%}
+  {%- if own == "" %}{{ sep }}
+  { {%- for k in p.keys -%}
+      {%- assign prefix = k | slice: 0, 5 -%}
+      {%- if k == "slug" or k == "title" or prefix == "card_" %}{{ k | jsonify }}: {{ p[k] | jsonify }}, {% endif -%}
+    {%- endfor %}"_": null }
+    {%- assign sep = "," -%}
+  {%- endif -%}
+{%- endfor %}
+]
