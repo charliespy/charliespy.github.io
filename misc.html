@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Misc
-description: "What Charlie Sun does away from the keyboard: rock climbing, golf, badminton and skiing."
+description: "What Charlie Sun does away from the keyboard: rock climbing and golf."
 nav: misc
 permalink: /misc/
 ---
@@ -9,9 +9,33 @@ permalink: /misc/
 
 <section class="block">
   {% include section-head.html title="Hobbies" id="hobbies" %}
-  <dl class="hobbies">
+  <div>
+    {%- comment %} Photos show about 15.5rem wide on desktop and up to 20rem on phones (see .hobby-photos), so the 500px copy usually wins; the link opens the full 1000px photo. {% endcomment %}
+    {%- assign sizes = "(max-width: 640px) 20rem, 15.5rem" %}
     {%- for h in site.data.misc.hobbies %}
-    <div><dt>{{ h.name }}</dt><dd>{{ h.text }}</dd></div>
+    {%- assign first_hobby = forloop.first %}
+    <article class="hobby">
+      <h3>{{ h.name }}</h3>
+      <p>{{ h.text }}</p>
+      {%- if h.photos %}
+      <ul class="hobby-photos" role="list">
+        {%- for p in h.photos %}
+        {%- capture base %}/assets/img/misc/{{ p.file }}{% endcapture %}
+        {%- assign alt = p.alt | escape %}
+        {%- capture webp_set %}{{ base | append: '-500.webp' | relative_url }} 500w, {{ base | append: '.webp' | relative_url }} 1000w{% endcapture %}
+        {%- capture jpg_set %}{{ base | append: '-500.jpg' | relative_url }} 500w, {{ base | append: '.jpg' | relative_url }} 1000w{% endcapture %}
+        <li>
+          <a class="lift-link" href="{{ base | append: '.jpg' | relative_url }}" target="_blank" rel="noopener" aria-label="{{ alt }} (open the full photo in a new tab)">
+            <picture>
+              <source type="image/webp" srcset="{{ webp_set }}" sizes="{{ sizes }}">
+              <img class="framed-img" src="{{ base | append: '-500.jpg' | relative_url }}" srcset="{{ jpg_set }}" sizes="{{ sizes }}" alt="{{ alt }}" width="{{ p.width }}" height="{{ p.height }}" decoding="async"{% unless first_hobby %} loading="lazy"{% endunless %}>
+            </picture>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </article>
     {%- endfor %}
-  </dl>
+  </div>
 </section>
