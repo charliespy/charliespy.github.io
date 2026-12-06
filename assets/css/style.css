@@ -117,14 +117,20 @@ time, .entry-num, .dates { font-variant-numeric: tabular-nums; }
 .toc a:hover { color: var(--accent); }
 .toc + .block { margin-top: 2.5rem; }
 
+/* ---------- framed images (project cards, hobby photos); inside a .lift-link they rise on hover/focus ---------- */
+.framed-img { display: block; border-radius: 8px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.lift-link { display: block; border-radius: 8px; }
+.lift-link .framed-img { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+@media (prefers-reduced-motion: no-preference) {
+  .lift-link:is(:hover, :focus-visible) .framed-img { transform: translateY(-2px); }
+}
+
 /* ---------- projects / publications ---------- */
 .cards { list-style: none; padding: 0; margin: 0; }
 .card { display: grid; grid-template-columns: 15rem 1fr; gap: 1.75rem; align-items: start; padding: 1.5rem 0; border-top: 1px solid var(--line); }
 .card:first-child { border-top: 0; padding-top: .25rem; }
 .card.no-img { grid-template-columns: 1fr; }
-.card-img-link { display: block; border-radius: 8px; }
-.card-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--line); display: block; box-shadow: var(--shadow); transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
-.card-img-link:hover .card-img { transform: translateY(-2px); }
+.card-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .card-body h3 { font-size: 1.3rem; margin: 0 0 .4rem; }
 .card-body p { margin: 0 0 .6rem; }
 .card-meta { font: 400 .82rem var(--mono); color: var(--faint); margin: 0 0 .25rem !important; font-variant-numeric: tabular-nums; }
@@ -152,11 +158,13 @@ time, .entry-num, .dates { font-variant-numeric: tabular-nums; }
 .timeline ul li::marker { color: var(--faint); }
 
 /* ---------- misc ---------- */
-.hobbies { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 2.5rem; margin: 0; }
-.hobbies > div { padding: 1.1rem 0; border-top: 1px solid var(--line); }
-.hobbies > div:nth-child(-n+2) { border-top: 0; padding-top: .25rem; }
-.hobbies dt { font: 600 1.2rem var(--serif); margin-bottom: .25rem; }
-.hobbies dd { margin: 0; color: var(--muted); }
+.hobby { padding: 1.6rem 0; border-top: 1px solid var(--line); }
+.hobby:first-child { border-top: 0; padding-top: .25rem; }
+.hobby h3 { font-size: 1.3rem; margin: 0 0 .3rem; }
+.hobby p { margin: 0; color: var(--muted); max-width: 40rem; }
+/* Two tall photos side by side, never cropped; capped width keeps four portraits from making the page endless. */
+.hobby-photos { list-style: none; padding: 0; margin: 1.1rem 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; max-width: 32rem; }
+.hobby-photos img { width: 100%; height: auto; background: var(--surface); }
 
 /* ---------- blog feed ---------- */
 .blog-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
@@ -262,8 +270,7 @@ time, .entry-num, .dates { font-variant-numeric: tabular-nums; }
   .page { padding-top: 2.25rem; }
   .page-header.has-photo { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
   .portrait { width: 112px; height: 112px; }
-  .hobbies { grid-template-columns: 1fr; }
-  .hobbies > div:nth-child(2) { border-top: 1px solid var(--line); padding-top: 1.1rem; }
+  .hobby-photos { grid-template-columns: 1fr; max-width: 20rem; }
   .prevnext { grid-template-columns: 1fr; }
   .prevnext .older { grid-column: 1; }
   .topbar nav a { padding: .35rem .45rem; }

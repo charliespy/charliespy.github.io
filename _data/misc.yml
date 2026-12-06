@@ -1,5 +1,16 @@
+# Hobbies on the Misc page. If you add or remove a hobby, also update the description in
+# misc.html's front matter, which lists them by name.
+# Each photo lives in assets/img/misc/ as <file>.webp + <file>.jpg (1000px wide) and
+# <file>-500.webp + <file>-500.jpg (500px wide), all with metadata stripped. width/height
+# are the 1000px file's real pixel size, so the page saves the right space before it loads.
 hobbies:
-  - { name: Rock climbing, text: "Every route is a small puzzle you solve with your whole body." }
-  - { name: Golf, text: "Patient practice where small adjustments add up, and a good excuse to spend a morning outside." }
-  - { name: Badminton, text: "Fast rallies with friends, and the best way to end a long week." }
-  - { name: Skiing, text: "Chasing fresh snow whenever winter allows." }
+  - name: Rock climbing
+    text: "I try to push past fear while managing risk, whether it's the height, a tiny foothold or a risky dyno."
+    photos:
+      - { file: climbing-dyno, width: 1000, height: 1778, alt: "Charlie mid-dyno on an indoor bouldering wall, feet off the wall" }
+      - { file: climbing-holds, width: 1000, height: 1770, alt: "Charlie stretched wide across big pink holds on an indoor climbing wall" }
+  - name: Golf
+    text: "A good round isn't about chasing more birdies. It's about making fewer bogeys."
+    photos:
+      - { file: golf-night, width: 1000, height: 1766, alt: "Charlie swinging on a floodlit fairway at night, city towers behind" }
+      - { file: golf-fuji, width: 1000, height: 1770, alt: "Charlie swinging on a fairway with snow-capped Mount Fuji behind" }
