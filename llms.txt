@@ -1,0 +1,57 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- comment -%}
+  llms.txt (https://llmstxt.org): a plain Markdown summary of the site for AI assistants
+  and AI search. Posts, jobs, projects and profiles come from site.posts, _data and
+  _config.yml, so they update on their own. The "Main pages" list is written here by hand:
+  update it when a top-level page is added or removed.
+{%- endcomment -%}
+# {{ site.author.name }}
+
+> {{ site.description }}
+
+- Website: {{ "/" | absolute_url }}
+{%- assign job = site.data.experience.first %}
+{%- assign job_dates = job.dates | downcase %}
+{%- if job_dates contains "present" or job_dates contains "now" %}
+- Current role: {{ job.role }} at {{ job.org }} ({{ job.dates }})
+{%- endif %}
+{%- if site.school.degree and site.school.year %}
+- Education: {{ site.school.degree }}, {{ site.school.name }}, {{ site.school.year }}
+{%- endif %}
+- Interests: {{ site.knows_about | join: ", " }}
+
+## Main pages
+
+- [Home]({{ "/" | absolute_url }}): about, publications, projects and experience
+- [Blog]({{ "/blog/" | absolute_url }}): notes and longer pieces by {{ site.author.name }}
+- [Topics]({{ "/blog/tags/" | absolute_url }}): every blog post grouped by topic
+- [Misc]({{ "/misc/" | absolute_url }}): hobbies outside work
+- [RSS feed]({{ "/feed.xml" | absolute_url }})
+
+## Blog posts
+{% for post in site.posts %}
+- [{{ post.title | replace: "[", "\[" | replace: "]", "\]" }}]({{ post.url | absolute_url }}) ({{ post.date | date: "%Y-%m-%d" }}): {% assign raw = post.description | default: post.excerpt %}{% capture blurb %}{% include plain-text.html text=raw %}{% endcapture %}{{ blurb | truncatewords: 40 }}
+{%- endfor %}
+
+## Experience
+{% for job in site.data.experience %}
+- {{ job.role }}, {{ job.org }} ({{ job.dates }})
+{%- endfor %}
+
+## Projects
+{% for p in site.data.projects %}
+- {% if p.links.size > 0 %}[{{ p.title | replace: "[", "\[" | replace: "]", "\]" }}]({{ p.links.first.url }}){% else %}{{ p.title }}{% endif %}: {% capture summary %}{% include plain-text.html text=p.summary %}{% endcapture %}{{ summary }}
+{%- endfor %}
+
+## Profiles
+{% for l in site.links %}{% unless l.icon == "email" %}
+- [{{ l.name }}]({{ l.url }})
+{%- endunless %}{% endfor %}
+
+## Contact
+
+- Email: {{ site.author.email }}

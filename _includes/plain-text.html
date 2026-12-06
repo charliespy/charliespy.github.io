@@ -1,0 +1,6 @@
+{%- comment -%}
+  Plain text from HTML: strips tags, turns HTML codes back into characters (see
+  _plugins/html_unescape.rb) and collapses whitespace, non-breaking spaces included.
+  Use with capture: {% capture t %}{% include plain-text.html text=... %}{% endcapture %}
+{%- endcomment -%}
+{{- include.text | strip_html | html_unescape | replace: " ", " " | normalize_whitespace | strip -}}

@@ -24,7 +24,10 @@
     {%- assign og_alt = og_card.alt -%}
   {%- endif -%}
 {%- endif %}
-{%- assign desc = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 %}
+{%- comment -%} full_desc is also used by structured-data.html; desc is the short version for meta tags. {%- endcomment -%}
+{%- assign raw_desc = page.description | default: page.excerpt | default: site.description -%}
+{%- capture full_desc -%}{% include plain-text.html text=raw_desc %}{%- endcapture -%}
+{%- assign desc = full_desc | truncate: 160 %}
 <meta name="description" content="{{ desc | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:title" content="{{ page_title | escape }}">
@@ -47,7 +50,7 @@
 <meta property="profile:last_name" content="{{ site.author.last }}">
 {%- endif %}
 <meta name="author" content="{{ site.author.name }}">
-{%- if page.url == "/404.html" %}
+{%- if page.noindex %}
 <meta name="robots" content="noindex">
 {%- endif %}
 <meta name="twitter:card" content="summary_large_image">
