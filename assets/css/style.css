@@ -147,15 +147,12 @@ time, .entry-num, .dates { font-variant-numeric: tabular-nums; }
 
 /* ---------- experience ---------- */
 .timeline { list-style: none; padding: 0; margin: 0; }
-.timeline > li { padding: 1.4rem 0; border-top: 1px solid var(--line); }
+.timeline > li { padding: .85rem 0; border-top: 1px solid var(--line); }
 .timeline > li:first-child { border-top: 0; padding-top: .25rem; }
 .tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; }
-.tl-head h3 { margin: 0; font-size: 1.3rem; }
-.role-name { display: block; font-family: var(--sans); font-weight: 400; font-size: 1rem; letter-spacing: 0; color: var(--muted); margin-top: .15rem; }
+.tl-head h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .75rem; margin: 0; }
+.role-name { font-family: var(--sans); font-weight: 400; font-size: 1rem; letter-spacing: 0; color: var(--muted); }
 .dates { font: 400 .82rem var(--mono); color: var(--faint); white-space: nowrap; }
-.timeline ul { margin: .7rem 0 0; padding-left: 1.1rem; }
-.timeline ul li { margin: .35rem 0; }
-.timeline ul li::marker { color: var(--faint); }
 
 /* ---------- misc ---------- */
 .hobby { padding: 1.6rem 0; border-top: 1px solid var(--line); }

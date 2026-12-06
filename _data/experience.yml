@@ -3,22 +3,11 @@
   org: C3 AI
   org_url: "https://c3.ai"  # used in the schema.org data
   dates: "Apr 2026 — Present"
-  bullets:
-    - "Building AMD's AI pricing app end to end, from a model-ready data layer over 20+ Snowflake tables and 10M+ rows up to the app itself."
-    - "Delivered ML price recommendations into AMD's shared Snowflake warehouse in three phases, so AMD could use model outputs while the app was still being built."
-    - "Cut AI workflow page loads from 20s to under 5s by cleaning quote data and moving heavy view chains into Snowflake dynamic tables."
-    - "Built an LLM pricing assistant that lets analysts ask questions about governed pricing, deal and approval data in plain English."
 
 - role: Solution Engineering Intern
   org: C3 AI
   dates: "Jun 2025 — Sep 2025"
-  bullets:
-    - "Built human-in-the-loop review tooling for a production AI redaction app: versioned AI-generated masks, OCR outputs and reviewer decisions, with full history and rollback."
-    - "Shipped to daily human QA over millions of pages, cutting per-document redaction from about an hour to under a minute and manual rework by 80%+."
 
 - role: Data Analyst Intern
   org: Tencent
   dates: "Jun 2024 — Sep 2024"
-  bullets:
-    - "Built Python/SQL feature pipelines over ~100K daily gameplay and ad-monetization events, and designed an event taxonomy for 100+ events."
-    - "Analyzed A/B experiments that guided gameplay and ad tuning, contributing to a 10% D1 retention lift and a 25% eCPM increase."
