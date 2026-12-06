@@ -66,13 +66,9 @@ nav: home
   <ol class="timeline">
     {%- for e in site.data.experience %}
     <li>
-      <div class="tl-head">
-        <h3>{{ e.org }} <span class="role-name">{{ e.role }}</span></h3>
-        <span class="dates">{{ e.dates }}</span>
-      </div>
-      <ul>
-        {%- for b in e.bullets %}<li>{{ b }}</li>{% endfor %}
-      </ul>
+      <span class="tl-org">{{ e.org }}</span>
+      <span class="tl-role">{{ e.role }}</span>
+      <span class="dates">{{ e.dates }}</span>
     </li>
     {%- endfor %}
   </ol>
