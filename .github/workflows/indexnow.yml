@@ -1,0 +1,48 @@
+name: Tell search engines what changed
+
+# After the site deploys from main, send the pages that changed (worked out by the build in
+# pages.yml, before the deploy) to IndexNow: Bing, Yandex, Naver, Seznam and the engines they
+# feed. Google doesn't use IndexNow; it reads the <lastmod> dates in sitemap.xml.
+# This is a separate workflow so its wait for GitHub Pages' cache never holds up the next deploy.
+# If IndexNow is down or says no, this run shows a warning; the deploy itself is unaffected.
+# (GitHub only runs a workflow_run workflow from the copy of this file on main.)
+
+on:
+  workflow_run:
+    workflows: ["Deploy site to GitHub Pages"]
+    types: [completed]
+
+permissions:
+  actions: read # to download the list from the deploy run
+  contents: read
+
+# No concurrency group: GitHub would cancel a queued run when a newer one queues, and each run's
+# list only covers its own deploy. Two runs overlapping just means two separate pings.
+
+jobs:
+  send:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - id: list
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: indexnow
+          path: indexnow
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - if: steps.list.outcome != 'success'
+        run: echo "::warning title=IndexNow::The deploy run left no list of changed pages (see its 'List changed pages for IndexNow' step); nothing sent."
+      # Waits (up to 10 minutes) until the public sitemap matches this deploy, so engines that
+      # come to look straight away don't get pages from GitHub Pages' cache, then sends.
+      - if: steps.list.outcome == 'success'
+        run: python3 tools/indexnow/indexnow.py send --plan indexnow/plan.json --wait-for indexnow/sitemap.xml

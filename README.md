@@ -48,3 +48,17 @@ The post appears at `/blog/some-slug/`, in the RSS feed (`/feed.xml`) and on the
 bundle install
 bundle exec jekyll serve      # http://localhost:4000
 ```
+
+## Search engines
+
+Nothing to do by hand: publishing is enough.
+
+- **Google** reads `/sitemap.xml`. Each page there has a `<lastmod>` date: the last commit that
+  changed the page (or, for the home page and /misc/, the `_data` file it shows; for /blog/ and
+  the topics page, the newest post). `_plugins/last_modified.rb` works this out from git, so the
+  dates are only as fresh as the content. The same date is each post's `dateModified`.
+- **Bing, Yandex, Naver, Seznam** (and through Bing, ChatGPT search, DuckDuckGo and Copilot) get
+  an [IndexNow](https://www.indexnow.org) ping after each deploy, listing only the pages whose
+  `<lastmod>` changed since the live site (plus new and removed pages). See
+  `tools/indexnow/indexnow.py` and `.github/workflows/indexnow.yml`; the `<hex>.txt` file in the repo root is its (public) key.
+  Submissions show up in Bing Webmaster Tools under **IndexNow**.
