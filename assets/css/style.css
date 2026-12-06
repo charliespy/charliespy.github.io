@@ -146,13 +146,29 @@ time, .entry-num, .dates { font-variant-numeric: tabular-nums; }
 .authors { color: var(--muted); }
 
 /* ---------- experience ---------- */
-.timeline { list-style: none; padding: 0; margin: 0; }
-.timeline > li { padding: .85rem 0; border-top: 1px solid var(--line); }
-.timeline > li:first-child { border-top: 0; padding-top: .25rem; }
-.tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; }
-.tl-head h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .75rem; margin: 0; }
-.role-name { font-family: var(--sans); font-weight: 400; font-size: 1rem; letter-spacing: 0; color: var(--muted); }
+/* One shared grid: company | role | dates. Each row is a subgrid, so the role and date
+   columns line up across rows, and the three pieces sit on one text baseline. */
+.timeline {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: max-content 1fr auto; column-gap: 1.5rem;
+}
+/* The heading's rule is row 1's top line, so drop the gap under it; every row then gets the same padding. */
+.section-head:has(+ .timeline) { margin-bottom: 0; }
+.timeline > li {
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline;
+  padding: .8rem 0; border-top: 1px solid var(--line); line-height: 1.35;
+}
+.timeline > li:first-child { border-top: 0; }
+.tl-org { font: 600 1.2rem/1.35 var(--serif); letter-spacing: -.015em; }
+.tl-role { color: var(--muted); }
 .dates { font: 400 .82rem var(--mono); color: var(--faint); white-space: nowrap; }
+.timeline .dates { text-align: right; }
+@media (max-width: 640px) {
+  /* Narrow screens: dates move under the role, in the role column. */
+  .timeline { grid-template-columns: max-content 1fr; column-gap: 1rem; }
+  .timeline > li { row-gap: .1rem; }
+  .timeline .dates { grid-column: 2; text-align: left; }
+}
 
 /* ---------- misc ---------- */
 .hobby { padding: 1.6rem 0; border-top: 1px solid var(--line); }
