@@ -19,7 +19,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # Full history, so _plugins/last_modified.rb can date each page by its last commit
+      # (the <lastmod> in sitemap.xml). A shallow clone would leave the pages undated. Old file
+      # contents aren't needed (only which files each commit touched), so they're skipped.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
@@ -56,8 +62,25 @@ jobs:
       - run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}" && rm -f _site/og-cards.json
         env:
           JEKYLL_ENV: production
+      # Compare the new sitemap with the live one (before it's replaced) to list the pages that
+      # are new, changed or removed. On main, indexnow.yml sends that list after the deploy;
+      # on a pull request this is just a dry run you can read in the log. Never blocks a deploy.
+      - name: List changed pages for IndexNow
+        run: |
+          mkdir -p "$RUNNER_TEMP/indexnow"
+          python3 tools/indexnow/indexnow.py changed --new _site/sitemap.xml --out "$RUNNER_TEMP/indexnow/plan.json"
+          cp _site/sitemap.xml "$RUNNER_TEMP/indexnow/"
+        continue-on-error: true
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
+      # The list and the deployed sitemap, for indexnow.yml to pick up after the deploy.
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        with:
+          name: indexnow
+          path: ${{ runner.temp }}/indexnow
+          retention-days: 7  # so a failed IndexNow run can be re-run
 
   deploy:
     if: github.event_name != 'pull_request'
