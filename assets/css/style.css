@@ -230,6 +230,8 @@ time, .entry-num, .dates { font-variant-numeric: tabular-nums; }
 .post-head { margin-bottom: 2.25rem; }
 .byline { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; color: var(--muted); font-size: .95rem; margin: .8rem 0 0; }
 .byline .share { font-size: .95rem; }
+.unlisted-note { margin: 0 0 1.1rem; padding: .6rem .9rem; border-radius: 8px; background: var(--note-soft); color: var(--note); font-size: .92rem; line-height: 1.5; }
+.unlisted-note strong { font-weight: 600; }
 .post-body { font-size: 1.125rem; line-height: 1.7; }
 .post-body h2 { font-size: 1.55rem; margin: 2.5rem 0 .8rem; }
 .post-body h3 { margin-top: 1.8rem; }

@@ -42,6 +42,22 @@ that file). To see the cards locally, run `bundle exec jekyll build`, then that 
 Notes are shown in full in the feed; pieces show a short excerpt with "Continue reading".
 The post appears at `/blog/some-slug/`, in the RSS feed (`/feed.xml`) and on the topics page.
 
+### Sharing a post before it's public
+
+Add `unlisted: true` to a post's front matter and push. The post goes live at its normal
+`/blog/some-slug/` link, with a small "Unlisted preview" note at the top, but nothing on the site
+points to it: it's left out of the blog list, the topics page, the Newer/Older and Related links,
+`/feed.xml`, `/sitemap.xml` (so IndexNow never hears of it), `/llms.txt` and the blog's
+last-updated date. Its page also tells search engines not to list it (`noindex`). It still gets
+its link-preview card, so the link looks right in iMessage.
+
+To publish it for real, delete the `unlisted: true` line and push. If it sat unlisted for a while,
+change the date in its file name to today so it shows up as new at the top of the blog (the link
+stays the same: it uses only the `some-slug` part).
+
+Unlisted means hidden, not private: anyone with the link can read it, and the repo is public, so
+the post is on GitHub too. Fine for drafts you share with friends, not for anything secret.
+
 ## Running locally
 
 ```bash
