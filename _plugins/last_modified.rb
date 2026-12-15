@@ -17,8 +17,8 @@ require "time"
 #     e.g. the home page reads experience, projects and publications): the newest of its file
 #     and those data files (or data folders);
 #   - a page that lists posts (`site.posts`, `site.tags` or `site.categories`, e.g. /blog/ and
-#     /blog/tags/): also no older than the newest published post, or the last commit that
-#     deleted a post;
+#     /blog/tags/): also no older than the newest published post that isn't unlisted, or the
+#     last commit that deleted a post;
 #   - a blog post: never earlier than its publish date.
 # Shared layouts and includes don't count (nor _data they read, like the job title in the
 # schema.org data on every page): a design tweak isn't new content. Nor do a post's links to
@@ -57,9 +57,11 @@ module LastModifiedAt
         stamp(doc) { [newest(doc.relative_path), (to_time(doc.date) if doc.collection.label == "posts")].compact.max }
       end
 
-      # Published posts, plus the commit that deleted a post (unpublished drafts don't count).
+      # Published posts, plus the commit that deleted a post (unpublished drafts and unlisted
+      # posts don't count: the lists don't show them, see _plugins/unlisted.rb).
       deleted = @dates.select { |path, _| path.start_with?("_posts/") && !File.exist?(site.in_source_dir(path)) }
-      newest_post = [*site.posts.docs.map { |doc| to_time(doc.data["last_modified_at"]) }, *deleted.values].compact.max
+      listed = site.posts.docs.reject { |doc| Unlisted.unlisted?(doc) }
+      newest_post = [*listed.map { |doc| to_time(doc.data["last_modified_at"]) }, *deleted.values].compact.max
       site.pages.each do |page|
         stamp(page) do
           dates = [newest(page.relative_path)]

@@ -3,9 +3,14 @@ layout: default
 main_class: page post-page
 ---
 {%- assign abs = page.url | absolute_url -%}
+{%- comment -%} Posts every list shows: all but unlisted ones (see _plugins/unlisted.rb). {%- endcomment -%}
+{%- assign listed = site.posts | where_exp: "p", "p.unlisted != true" -%}
 
 <article class="post">
   <header class="page-header post-head">
+    {%- if page.unlisted == true %}
+    <p class="unlisted-note"><strong>Unlisted preview.</strong> This post isn't on the blog yet: only people with the link can find it.</p>
+    {%- endif %}
     <h1>{{ page.title }}</h1>
     <p class="byline">By {{ site.author.name }} <span class="dot" aria-hidden="true">·</span> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time> <span class="dot" aria-hidden="true">·</span> <span class="badge badge-{{ page.type }}">{{ page.type }}</span> <span class="dot" aria-hidden="true">·</span> {% include share.html url=page.url title=page.title %}</p>
   </header>
@@ -44,15 +49,26 @@ main_class: page post-page
 }</pre></div>
     </details>
 
-    {%- if page.previous or page.next %}
+    {%- comment -%} Newer/Older skip unlisted posts; an unlisted post shows none (it isn't in the sequence). {%- endcomment -%}
+    {%- assign newer = nil -%}
+    {%- assign older = nil -%}
+    {%- for p in listed -%}
+      {%- if p.url == page.url -%}
+        {%- assign n = forloop.index0 | minus: 1 -%}
+        {%- if n >= 0 -%}{%- assign newer = listed[n] -%}{%- endif -%}
+        {%- assign older = listed[forloop.index] -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if newer or older %}
     <nav class="prevnext" aria-label="More posts">
-      {%- if page.next %}<a class="newer" href="{{ page.next.url | relative_url }}"><span>← Newer</span>{{ page.next.title }}</a>{% else %}<span></span>{% endif %}
-      {%- if page.previous %}<a class="older" href="{{ page.previous.url | relative_url }}"><span>Older →</span>{{ page.previous.title }}</a>{% endif %}
+      {%- if newer %}<a class="newer" href="{{ newer.url | relative_url }}"><span>← Newer</span>{{ newer.title }}</a>{% else %}<span></span>{% endif %}
+      {%- if older %}<a class="older" href="{{ older.url | relative_url }}"><span>Older →</span>{{ older.title }}</a>{% endif %}
     </nav>
     {%- endif %}
 
     {%- assign related = "" | split: "" -%}
-    {%- for p in site.posts -%}
+    {%- for p in listed -%}
       {%- if p.url != page.url and related.size < 3 -%}
         {%- assign shared = false -%}
         {%- for t in p.tags -%}{%- if page.tags contains t -%}{%- assign shared = true -%}{%- endif -%}{%- endfor -%}

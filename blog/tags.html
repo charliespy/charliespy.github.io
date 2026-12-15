@@ -7,15 +7,22 @@ permalink: /blog/tags/
 crumbs: true
 ---
 {% include page-header.html title="Topics" lede="Every post, grouped by what it's about." %}
-{%- assign tags = site.tags | sort %}
+{%- comment -%} Unlisted posts (unlisted: true) are left out, and so is a topic only they have. See _plugins/unlisted.rb. {%- endcomment -%}
+{%- assign tags = "" | split: "" -%}
+{%- assign all_tags = site.tags | sort -%}
+{%- for t in all_tags -%}
+  {%- assign listed = t[1] | where_exp: "post", "post.unlisted != true" -%}
+  {%- if listed.size > 0 -%}{%- assign tags = tags | push: t -%}{%- endif -%}
+{%- endfor %}
 <ul class="tag-cloud">
-  {%- for t in tags %}<li><a href="#{{ t[0] | slugify }}">#{{ t[0] }} <span>{{ t[1].size }}</span></a></li>{% endfor %}
+  {%- for t in tags %}{% assign listed = t[1] | where_exp: "post", "post.unlisted != true" %}<li><a href="#{{ t[0] | slugify }}">#{{ t[0] }} <span>{{ listed.size }}</span></a></li>{% endfor %}
 </ul>
 {%- for t in tags %}
+{%- assign listed = t[1] | where_exp: "post", "post.unlisted != true" %}
 <section class="tag-group" id="{{ t[0] | slugify }}">
   <h2>#{{ t[0] }}</h2>
   <ul>
-    {%- for post in t[1] %}
+    {%- for post in listed %}
     <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time> <span class="badge badge-{{ post.type }}">{{ post.type }}</span> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
     {%- endfor %}
   </ul>

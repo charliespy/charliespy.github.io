@@ -4,12 +4,14 @@ title: Blog
 nav: blog
 description: "Notes and longer pieces by Charlie Sun."
 ---
-{%- assign notes = site.posts | where: "type", "note" -%}
-{%- assign pieces = site.posts | where: "type", "piece" -%}
+{%- comment -%} Unlisted posts (unlisted: true) are left out, see _plugins/unlisted.rb. {%- endcomment -%}
+{%- assign posts = site.posts | where_exp: "post", "post.unlisted != true" -%}
+{%- assign notes = posts | where: "type", "note" -%}
+{%- assign pieces = posts | where: "type", "piece" -%}
 {% include page-header.html title="Blog" lede="A quiet feed of what I'm building, reading and thinking about." %}
 <div class="blog-tools">
   <div class="filters" role="group" aria-label="Filter posts">
-    <button type="button" data-filter="all" aria-pressed="true">all <span>{{ site.posts.size }}</span></button>
+    <button type="button" data-filter="all" aria-pressed="true">all <span>{{ posts.size }}</span></button>
     <button type="button" data-filter="note" aria-pressed="false">notes <span>{{ notes.size }}</span></button>
     <button type="button" data-filter="piece" aria-pressed="false">longer <span>{{ pieces.size }}</span></button>
   </div>
@@ -17,8 +19,8 @@ description: "Notes and longer pieces by Charlie Sun."
 </div>
 
 <ol class="feed">
-  {%- for post in site.posts %}
-  {%- assign n = site.posts.size | minus: forloop.index0 %}
+  {%- for post in posts %}
+  {%- assign n = posts.size | minus: forloop.index0 %}
   <li class="entry" data-type="{{ post.type }}" id="{{ post.slug }}">
     <div class="entry-meta">
       <span class="entry-num">{{ n }}</span>
@@ -44,5 +46,5 @@ description: "Notes and longer pieces by Charlie Sun."
   </li>
   {%- endfor %}
 </ol>
-<p class="feed-empty"{% if site.posts.size > 0 %} hidden{% endif %}>Nothing here yet.</p>
+<p class="feed-empty"{% if posts.size > 0 %} hidden{% endif %}>Nothing here yet.</p>
 <p class="end-of-feed">End of feed.</p>

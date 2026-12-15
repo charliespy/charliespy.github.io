@@ -5,7 +5,7 @@ sitemap: false
 ---
 {%- comment -%}
   llms.txt (https://llmstxt.org): a plain Markdown summary of the site for AI assistants
-  and AI search. Posts, jobs, projects and profiles come from site.posts, _data and
+  and AI search. Posts, jobs, projects and profiles come from site.posts (minus unlisted posts), _data and
   _config.yml, so they update on their own. The "Main pages" list is written here by hand:
   update it when a top-level page is added or removed.
 {%- endcomment -%}
@@ -33,7 +33,8 @@ sitemap: false
 - [RSS feed]({{ "/feed.xml" | absolute_url }})
 
 ## Blog posts
-{% for post in site.posts %}
+{% assign posts = site.posts | where_exp: "post", "post.unlisted != true" %}
+{%- for post in posts %}
 - [{{ post.title | replace: "[", "\[" | replace: "]", "\]" }}]({{ post.url | absolute_url }}) ({{ post.date | date: "%Y-%m-%d" }}): {% assign raw = post.description | default: post.excerpt %}{% capture blurb %}{% include plain-text.html text=raw %}{% endcapture %}{{ blurb | truncatewords: 40 }}
 {%- endfor %}
 
