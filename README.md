@@ -11,7 +11,7 @@ Most content lives in plain data files, so you rarely need to touch HTML:
 |---|---|
 | Name, tagline, email, social links | `_config.yml` |
 | About text | `index.html` (the "About" section) |
-| Publications | `_data/publications.yml` (empty; copy the commented example) |
+| Publications | `_data/publications.yml` (empty, so the section is hidden; add an entry and it appears) |
 | Projects | `_data/projects.yml` |
 | Experience | `_data/experience.yml` |
 | Hobbies | `_data/misc.yml` |
