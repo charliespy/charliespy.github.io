@@ -2,7 +2,6 @@
 title: "How AI-native are you?"
 description: "A ladder for how much of your work you hand to AI, and a 2x2 for whether you're still thinking while it works."
 tags: [ai, learning]
-unlisted: true
 card_kicker: "How AI-native"
 card_title: "are you?"
 card_art: /assets/img/posts/ai-ladder/four-boxes-card.svg
