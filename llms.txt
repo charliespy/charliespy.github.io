@@ -26,7 +26,7 @@ sitemap: false
 
 ## Main pages
 
-- [Home]({{ "/" | absolute_url }}): about, publications, projects and experience
+- [Home]({{ "/" | absolute_url }}): about, projects and experience
 - [Blog]({{ "/blog/" | absolute_url }}): notes and longer pieces by {{ site.author.name }}
 - [Topics]({{ "/blog/tags/" | absolute_url }}): every blog post grouped by topic
 - [Misc]({{ "/misc/" | absolute_url }}): hobbies outside work

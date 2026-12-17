@@ -5,7 +5,7 @@ nav: home
 {% include page-header.html title=site.author.name lede=site.author.tagline photo=true %}
 
 <nav class="toc" aria-label="On this page">
-  <a href="#about">About</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
+  <a href="#about">About</a>{% if site.data.publications.size > 0 %}<a href="#publications">Publications</a>{% endif %}<a href="#projects">Projects</a><a href="#experience">Experience</a>
 </nav>
 
 <section class="block">
@@ -20,9 +20,10 @@ nav: home
   </div>
 </section>
 
+{%- comment %}Publications show only once _data/publications.yml has an entry.{% endcomment %}
+{%- if site.data.publications.size > 0 %}
 <section class="block">
   {% include section-head.html title="Publications" id="publications" %}
-  {%- if site.data.publications.size > 0 %}
   <ol class="cards">
     {%- for p in site.data.publications %}
     <li class="card{% unless p.image %} no-img{% endunless %}">
@@ -38,10 +39,8 @@ nav: home
     </li>
     {%- endfor %}
   </ol>
-  {%- else %}
-  <p class="empty">Nothing published yet — papers will show up here.</p>
-  {%- endif %}
 </section>
+{%- endif %}
 
 <section class="block">
   {% include section-head.html title="Projects" id="projects" %}
