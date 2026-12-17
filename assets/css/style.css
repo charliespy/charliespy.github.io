@@ -11,6 +11,7 @@
   --accent-soft: #e4ecf4;
   --note: #855510;
   --note-soft: #f4e8d2;
+  --warn: #b2432f;
   --code-bg: #eeebe3;
   --selection: #cfdff0;
   --shadow: 0 1px 2px rgba(29, 33, 38, .05), 0 6px 18px -6px rgba(29, 33, 38, .08);
@@ -25,14 +26,14 @@
   :root:not([data-theme="light"]) {
     --bg: #14161a; --surface: #1a1d22; --text: #e8e5de; --muted: #a8aeb7; --faint: #8b929c;
     --line: #2a2e35; --line-strong: #3a3f47; --accent: #93bce6; --accent-soft: #1d2936;
-    --note: #e3b46e; --note-soft: #2d2517; --code-bg: #21252b; --selection: #2c4560;
+    --note: #e3b46e; --note-soft: #2d2517; --warn: #ec8d79; --code-bg: #21252b; --selection: #2c4560;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #14161a; --surface: #1a1d22; --text: #e8e5de; --muted: #a8aeb7; --faint: #8b929c;
   --line: #2a2e35; --line-strong: #3a3f47; --accent: #93bce6; --accent-soft: #1d2936;
-  --note: #e3b46e; --note-soft: #2d2517; --code-bg: #21252b; --selection: #2c4560;
+  --note: #e3b46e; --note-soft: #2d2517; --warn: #ec8d79; --code-bg: #21252b; --selection: #2c4560;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3); color-scheme: dark;
 }
 
@@ -239,6 +240,12 @@ time, .entry-num, .dates { font-variant-numeric: tabular-nums; }
 .post-body table { border-collapse: collapse; width: 100%; font-size: .95rem; display: block; overflow-x: auto; font-variant-numeric: tabular-nums; }
 .post-body th, .post-body td { border: 1px solid var(--line); padding: .5rem .75rem; text-align: left; }
 .post-body img { border-radius: 8px; }
+.four-boxes-figure { margin: 2rem auto; max-width: 32rem; }
+.four-boxes-figure svg { display: block; width: 100%; height: auto; color: var(--text); }
+.four-boxes-figure .name { font-family: var(--serif); }
+.four-boxes-figure .note, .four-boxes-figure .axis { font-family: var(--sans); }
+.four-boxes-figure .warn { color: var(--warn); }
+.four-boxes-figure figcaption { margin-top: .6rem; text-align: center; font-size: .88rem; color: var(--faint); }
 .post-foot { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
 .topics { display: flex; align-items: baseline; gap: .6rem; font-size: .92rem; margin: 0; }
 .cite { margin: 1.5rem 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
